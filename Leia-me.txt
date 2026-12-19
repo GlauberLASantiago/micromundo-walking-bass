@@ -1,0 +1,34 @@
+JAZZ EM 4/4 | VOLUME 2
+19 melodias cifradas para estudo de walking bass
+
+01 a 07 • Standards de jazz e blues
+08 a 10 • Repertório tradicional de jazz de Nova Orleans
+11 a 19 • Spirituals e temas tradicionais para estudos adicionais
+
+Cada PDF acompanha o MusicXML 3.0 da mesma música. A extensão .musicxml identifica o XML não compactado. A melodia e as cifras servem para criar sua linha de baixo. As contagens abaixo indicam marcações de cifra, incluindo repetições, antes de executar os ritornelos.
+
+Fonte: David Berger e Chuck Israels, The Public Domain Song Anthology, University of Virginia Dataverse, 2020, versão 1.1. Licença do conjunto de dados: CC0 1.0.
+https://doi.org/10.18130/V3/C4RD06
+https://creativecommons.org/publicdomain/zero/1.0/
+Seleção baseada no repertório tradicional e nas datas de falecimento dos autores identificados, considerando o prazo brasileiro de 70 anos. Os créditos seguem os arquivos. A seleção não abrange gravações ou arranjos de outros intérpretes.
+https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+
+01 Chicago • Fred Fisher • 29 cifras • IDs UVA 3877 e 4432
+02 Dear Old Stockholm • Anders Fryxell • 34 cifras • IDs UVA 3918 e 4444
+03 St. James Infirmary • American Folk Song • 22 cifras • IDs UVA 3948 e 4655
+04 Bill Bailey, Won't You Please Come Home • Hughie Cannon • 20 cifras • IDs UVA 3781 e 4415
+05 Buddy Bolden's Blues • Jelly Roll Morton • 34 cifras • IDs UVA 4211 e 4419
+06 A Good Man Is Hard to Find • Eddie Green • 28 cifras • IDs UVA 4060 e 4477
+07 Nobody Knows You When You're Down and Out • Jimmie Cox • 51 cifras • IDs UVA 3774 e 4583
+08 When the Saints Go Marching In • Spiritual • 13 cifras • IDs UVA 3839 e 4707
+09 Down by the Riverside • Spiritual • 21 cifras • IDs UVA 4283 e 4450
+10 Just a Closer Walk with Thee • Spiritual • 12 cifras • IDs UVA 4106 e 4537
+11 Go Down, Moses • Spiritual • 25 cifras • IDs UVA 4042 e 4470
+12 Nobody Knows the Trouble I've Seen • Spiritual • 34 cifras • IDs UVA 4179 e 4582
+13 Swing Low, Sweet Chariot • Spiritual • 27 cifras • IDs UVA 3672 e 4664
+14 Deep River • Spiritual • 56 cifras • IDs UVA 3711 e 4446
+15 Go Tell It on the Mountain • Spiritual • 22 cifras • IDs UVA 4050 e 4472
+16 Joshua Fit the Battle of Jericho • Spiritual • 25 cifras • IDs UVA 4296 e 4534
+17 Balm in Gilead • Spiritual • 48 cifras • IDs UVA 4328 e 4409
+18 John Henry • American Folk Song • 13 cifras • IDs UVA 3856 e 4533
+19 Wayfaring Stranger • American Folk Song • 15 cifras • IDs UVA 4149 e 4698

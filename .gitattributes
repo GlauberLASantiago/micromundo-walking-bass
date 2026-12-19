@@ -1,0 +1,5 @@
+audio/swing-*.js -text -diff
+*.mp3 binary
+*.musx binary
+*.MUS binary
+*.mxl binary
