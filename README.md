@@ -4,7 +4,15 @@ Aplicativo para escrever e ouvir linhas de contrabaixo sobre melodias e cifras e
 
 ## Como abrir
 
-Abra [index.html](index.html) no navegador, mantendo a pasta `audio` ao lado dele. Para levar o aplicativo em um arquivo único, use **Baixar app HTML** em **Como explorar**. Essa cópia inclui as sete gravações de bateria. Os timbres FluidR3 GM são carregados pela internet.
+Abra [index.html](index.html) no navegador, mantendo a pasta `audio` ao lado dele. Para levar o aplicativo em um arquivo único, use **Baixar app HTML** em **Como explorar**. Essa cópia inclui as sete gravações de bateria. Os bancos de som são carregados pela internet.
+
+## Bancos de som
+
+O Micromundo usa os três [bancos MIDI.js](https://github.com/gleitz/midi-js-soundfonts) disponíveis no [ViToPaMoS](https://github.com/GlauberLASantiago/vitopamos). Cada faixa de melodia, baixo e acordes tem seu próprio seletor de banco e 128 instrumentos. O piano começa com MusyngKite e o vibrafone e o baixo com FluidR3 GM.
+
+Para comparar os pianos, escolha um tempo da partitura, mantenha **Piano de cauda** em **Acordes** e alterne entre FluidR3 GM, FatBoy e MusyngKite. Clique no alto-falante após cada escolha para ouvir o mesmo acorde. Durante a reprodução, a troca entra em vigor quando as amostras estão prontas.
+
+O projeto preserva as escolhas de cada faixa. Se MusyngKite estiver indisponível, o aplicativo tenta FatBoy e depois FluidR3 GM. Se nenhum banco carregar, ele usa sons locais.
 
 ## Bateria
 

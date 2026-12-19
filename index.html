@@ -130,6 +130,11 @@ footer{padding:0 28px 26px;text-align:center;font-size:15px}
 .channel .vol{justify-content:space-between}
 .channel input[type=range]{width:0;max-width:none}
 .channel select{font-size:13px;min-width:0;width:100%;padding:4px 5px;background:#fffdf7;text-overflow:ellipsis}
+.bank-choice{display:grid;grid-template-columns:minmax(0,1fr) 33px;gap:5px;align-items:stretch}
+.bank-choice select{background:#fff6df}
+.bank-choice button{display:grid;place-items:center;padding:4px;color:#783f04}
+.bank-choice button svg{width:17px;height:17px}
+.channel .drum-hint{align-self:center;font-size:12px;line-height:1.25;color:var(--muted)}
 #audioStatus{margin-top:6px;font-size:12px}
 .activity{margin:0 0 18px}
 .activity h2{margin-bottom:4px}
@@ -232,18 +237,22 @@ footer{padding:0 28px 26px;text-align:center;font-size:15px}
       <div class="channel" id="melodyTrack">
         <div class="vol"><label><input id="melody" type="checkbox" checked> Melodia</label><input id="melodyVol" aria-label="Volume da melodia" type="range" min="0" max="100" value="75"></div>
         <select id="melodySound" aria-label="Timbre da melodia"></select>
+        <div class="bank-choice"><select id="melodyBank" aria-label="Banco de som da melodia"></select><button id="melodyListen" aria-label="Ouvir timbre da melodia"></button></div>
       </div>
       <div class="channel">
         <div class="vol"><label><input id="bass" type="checkbox" checked> Baixo</label><input id="bassVol" aria-label="Volume do baixo" type="range" min="0" max="100" value="90"></div>
         <select id="bassSound" aria-label="Timbre do baixo"></select>
+        <div class="bank-choice"><select id="bassBank" aria-label="Banco de som do baixo"></select><button id="bassListen" aria-label="Ouvir timbre do baixo"></button></div>
       </div>
       <div class="channel">
         <div class="vol"><label><input id="piano" type="checkbox" checked> Acordes</label><input id="pianoVol" aria-label="Volume dos acordes" type="range" min="0" max="100" value="40"></div>
         <select id="pianoSound" aria-label="Timbre dos acordes"></select>
+        <div class="bank-choice"><select id="pianoBank" aria-label="Banco de som dos acordes"></select><button id="pianoListen" aria-label="Ouvir acorde selecionado"></button></div>
       </div>
       <div class="channel">
         <div class="vol"><label><input id="drums" type="checkbox" checked> Bateria</label><input id="drumVol" aria-label="Volume da bateria" type="range" min="0" max="100" value="40"></div>
         <select id="drumSound" aria-label="Gravação da bateria e andamento original" aria-describedby="audioStatus"></select>
+        <span class="drum-hint">A bateria acompanha o BPM da música.</span>
       </div>
     </div>
     <div id="audioStatus" role="status"></div>
@@ -298,7 +307,8 @@ footer{padding:0 28px 26px;text-align:center;font-size:15px}
 </section>
 <details class="card"><summary>Como explorar, salvar e levar ao MuseScore</summary>
   <p>As melodias são tocadas com swing de colcheias na proporção de 2 para 1 e leve acento nos tempos 2 e 4. As tercinas escritas mantêm suas durações. A opção <b>Levada</b> modifica apenas os acordes.</p>
-  <p>A melodia começa com o vibrafone. Escolha um dos 128 timbres FluidR3 GM para cada faixa de melodia, baixo e acordes. Os sons são carregados pela internet. Se o banco estiver indisponível, o aplicativo usa sons locais. Os timbres escolhidos são salvos com o projeto.</p>
+  <p>A melodia começa com o vibrafone. Em cada faixa, escolha o instrumento e, logo abaixo, o banco de som. Os três bancos oferecem 128 timbres. Em <b>Acordes</b>, mantenha o piano de cauda, troque entre FluidR3 GM, FatBoy e MusyngKite e use o botão de alto-falante para comparar o mesmo acorde. Você também pode trocar o banco durante a reprodução.</p>
+  <p>O projeto salva o instrumento e o banco de cada faixa. As amostras são carregadas pela internet. Se o banco escolhido falhar, o aplicativo indica qual alternativa está em uso. Sem acesso aos bancos, ele usa sons locais.</p>
   <p>Em <b>Bateria</b>, escolha uma das sete gravações Swing Drums. O número em BPM no nome indica o andamento original da gravação. Todas acompanham o andamento escolhido no campo <b>BPM</b>. A Swing Drums 7 é a bateria original do aplicativo.</p>
   <p>O <b>Comprovante de atividade</b> registra a versão atual da partitura, mesmo se estiver incompleta. O nome é usado apenas no relatório, gerado no navegador. Cada posição editada à mão é contada uma vez. Desfazer restaura a contagem anterior.</p>
   <p>Em <b>Música ou exercício</b>, escolha uma obra. Acompanhe as cifras e a melodia na pauta superior. Na pauta inferior, escreva o baixo ou escolha um universo e clique em <b>Criar exemplo de baixo</b>. Cada música conserva sua edição neste navegador. Restaurar música recupera as cifras originais e limpa o baixo. Desfazer recupera a edição anterior.</p>
@@ -317,7 +327,7 @@ footer{padding:0 28px 26px;text-align:center;font-size:15px}
   <small class="muted">Desmarque para usar a proporção 2 para 1 em outros editores.</small>
 </div>
 <p class="muted">Se ouvir os acordes em dobro no MuseScore, abra a engrenagem da reprodução e desative <b>Reproduzir cifras</b> (<i>Play chord symbols</i>). O piano continuará tocando a levada escrita.</p>
-<div class="toolbar"><button id="save">Salvar projeto</button><button id="load">Abrir projeto</button><button id="html">Baixar app HTML</button><input id="file" type="file" accept="application/json,.json" hidden></div><p>Fontes: <a href="https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/" target="_blank" rel="noopener">FluidR3 GM</a> · <a href="https://glauberlasantiago.github.io/BIAS-band-in-a-site/" target="_blank" rel="noopener">Bateria BIAS</a> · <a href="https://glauberlasantiago.github.io/micromundo-dos-intervalos/" target="_blank" rel="noopener">Tartaruga Musical</a>.</p></details><details class="card"><summary>Pesquisa: quais outros universos existem?</summary><p>Além dos arpejos e das passagens, há aproximações diatônicas, duplas e cromáticas; cercaduras (enclosures); bordaduras; alvos na terça e na sétima; pedais; antecipações e tensões com resolução. Aqui, cada estratégia tem sugestões e um gerador de estudo.</p><p><b>Apojatura:</b> neste estudo, uma nota externa ao acorde é alcançada por salto num tempo forte e resolve por grau conjunto no sentido contrário. Não é sinônimo de pequena nota ornamental. Use um acorde durante pelo menos quatro tempos para ouvir o exemplo completo.</p><p><b>Outros campos:</b> variação rítmica com colcheias e tercinas, notas fantasma, articulação, deslocamento métrico e substituições harmônicas também enriquecem a prática. A linha de baixo usa semínimas e não simula esses recursos rítmicos. Antecipações aqui são rearticuladas, sem ligadura. O pedal é um contraste de textura, não um walking contínuo típico.</p><p>As sugestões são possibilidades de estudo. A função de uma nota depende do ritmo, da preparação, da harmonia e da resolução — não apenas de pertencer a uma escala.</p><ul class="source-list"><li><a href="https://www.malletjazz.com/lessons/bassline.html" target="_blank" rel="noopener">James Walker — Constructing Walking Bass Lines</a>: passagens, alvos, aproximações e cercaduras.</li><li><a href="https://www.talkingbass.net/using-double-approach-notes-in-your-bass-lines/" target="_blank" rel="noopener">TalkingBass — Double Approach Notes</a>: aproximações diatônicas e cromáticas em duas etapas.</li><li><a href="https://discoverdoublebass.com/lesson/walking-bass-lesson-dont-always-start-root-l42" target="_blank" rel="noopener">Geoff Chalmers — Don’t Always Start On The Root</a>: outras notas do acorde como chegada.</li><li><a href="https://openmusictheory.github.io/embellishingTones.html" target="_blank" rel="noopener">Open Music Theory — Embellishing Tones</a>: bordaduras, apojaturas e antecipações.</li></ul></details></div></main><footer>
+<div class="toolbar"><button id="save">Salvar projeto</button><button id="load">Abrir projeto</button><button id="html">Baixar app HTML</button><input id="file" type="file" accept="application/json,.json" hidden></div><p>Fontes: <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank" rel="noopener">FluidR3 GM, FatBoy e MusyngKite</a> · <a href="https://github.com/GlauberLASantiago/vitopamos" target="_blank" rel="noopener">ViToPaMoS</a> · <a href="https://glauberlasantiago.github.io/BIAS-band-in-a-site/" target="_blank" rel="noopener">Bateria BIAS</a> · <a href="https://glauberlasantiago.github.io/micromundo-dos-intervalos/" target="_blank" rel="noopener">Tartaruga Musical</a>.</p></details><details class="card"><summary>Pesquisa: quais outros universos existem?</summary><p>Além dos arpejos e das passagens, há aproximações diatônicas, duplas e cromáticas; cercaduras (enclosures); bordaduras; alvos na terça e na sétima; pedais; antecipações e tensões com resolução. Aqui, cada estratégia tem sugestões e um gerador de estudo.</p><p><b>Apojatura:</b> neste estudo, uma nota externa ao acorde é alcançada por salto num tempo forte e resolve por grau conjunto no sentido contrário. Não é sinônimo de pequena nota ornamental. Use um acorde durante pelo menos quatro tempos para ouvir o exemplo completo.</p><p><b>Outros campos:</b> variação rítmica com colcheias e tercinas, notas fantasma, articulação, deslocamento métrico e substituições harmônicas também enriquecem a prática. A linha de baixo usa semínimas e não simula esses recursos rítmicos. Antecipações aqui são rearticuladas, sem ligadura. O pedal é um contraste de textura, não um walking contínuo típico.</p><p>As sugestões são possibilidades de estudo. A função de uma nota depende do ritmo, da preparação, da harmonia e da resolução — não apenas de pertencer a uma escala.</p><ul class="source-list"><li><a href="https://www.malletjazz.com/lessons/bassline.html" target="_blank" rel="noopener">James Walker — Constructing Walking Bass Lines</a>: passagens, alvos, aproximações e cercaduras.</li><li><a href="https://www.talkingbass.net/using-double-approach-notes-in-your-bass-lines/" target="_blank" rel="noopener">TalkingBass — Double Approach Notes</a>: aproximações diatônicas e cromáticas em duas etapas.</li><li><a href="https://discoverdoublebass.com/lesson/walking-bass-lesson-dont-always-start-root-l42" target="_blank" rel="noopener">Geoff Chalmers — Don’t Always Start On The Root</a>: outras notas do acorde como chegada.</li><li><a href="https://openmusictheory.github.io/embellishingTones.html" target="_blank" rel="noopener">Open Music Theory — Embellishing Tones</a>: bordaduras, apojaturas e antecipações.</li></ul></details></div></main><footer>
   <div class="credits">
     <p>Desenvolvido pelo <strong>professor Dr. Glauber Santiago</strong> <span class="affiliation">— DAC/UFSCar</span></p>
     <p class="support">
@@ -384,7 +394,7 @@ function original(piece){
     chords:piece.chords,notes:piece.chords.map(()=>null),level:0};
 }
 function project(){
-  return {version:2,harmonyRevision:1,song:song?.id??null,preset,timbres:selectedSounds(),origins:[...origins],offChanges:{...offChanges},chords:chords.map(c=>c?.name??null),
+  return {version:2,harmonyRevision:1,song:song?.id??null,preset,timbres:selectedSounds(),banks:selectedBanks(),origins:[...origins],offChanges:{...offChanges},chords:chords.map(c=>c?.name??null),
     notes:[...notes],spellings:spellings.map(w=>w?{...w}:null),level,keyFifths,tempo:+$('tempo').value};
 }
 function snapshot(){
@@ -465,7 +475,7 @@ function loadData(d,undo=false){
   preset=song?.id??(Object.hasOwn(progressions,d.preset)?d.preset:'demo');
   $('preset').value=preset;
   chords=cs;notes=[...d.notes];keyFifths=sf;layoutBars();
-  restoreOrigins(d);restoreSounds(d.timbres);
+  restoreOrigins(d);restoreSounds(d.timbres,d.banks);
   spellings=d.spellings?d.spellings.map(w=>w?{...w}:null):notes.map((n,i)=>n===null?null:autoSpell(n,chord(i)));
   level=Number.isInteger(d.level)?Math.max(0,Math.min(levels.length-1,d.level)):0;
   cursor=0;inputAt=0;page=0;lastEdited=null;editingChord=null;mode='notes';entry=false;last=40;
@@ -1171,15 +1181,25 @@ function render(){updateActivity();let groups={0:'Apoios e passagens',6:'Outros 
 function generate(){stop();snapshot();entry=false;mode='notes';let segs=spans(),short=false;notes=Array(notes.length).fill(null);let pedal=nearest(chord(0).root,36),previous=40;segs.forEach((s,k)=>{let c=s.c,len=s.end-s.start,root=nearest(c.root,36),fifth=nearest(pc(c.root+c.ints[2]),root+7),third=nearest(pc(c.root+c.ints[1]),root+3),fourth=nearest(pc(c.root+(c.ints[3]??0)),root+10),next=nearest(segs[(k+1)%segs.length].c.root,36),pattern=[root,third,fifth,fourth],ns=[];if(level===0)pattern=[root];if(level===1)pattern=[root,fifth];if(level===2)pattern=[root,third,fifth,third];if(level===4)pattern=[root,root+scale(c)[1],third,fifth];if(level===9)pattern=[root,root+scale(c)[1],root,fifth];if(level===12)pattern=[pedal];if(level===11){let choices=[c.ints[1],c.ints[3]??c.ints[2]].map(x=>nearest(pc(c.root+x),previous));let target=choices.sort((a,b)=>Math.abs(a-previous)-Math.abs(b-previous))[0];pattern=[target,third,fifth,fourth]}for(let j=0;j<len;j++)ns.push(pattern[j%pattern.length]);if([5,6,13,14].includes(level)){if(len>=2)ns[len-1]=level===6?diatonicNeighbor(next,-1):level===13?next:next-1;else short=true}if(level===7||level===8){if(len>=3){ns[len-2]=level===7?next-2:diatonicNeighbor(next,1);ns[len-1]=next-1}else short=true}if(level===10){let t=Array.from({length:len-2},(_,j)=>s.start+j+1).find(i=>locations[i].t%2===0&&i+1<s.end);if(t!==undefined){let resolution=third,app=third+1;while(c.ints.includes(pc(app-c.root)))app++;if(app-third<=2){ns[t-s.start-1]=root;ns[t-s.start]=app;ns[t-s.start+1]=resolution}}else short=true}if(c.bass!==null&&level!==12)ns[0]=nearest(c.bass,36);ns=ns.map(n=>Math.max(28,Math.min(72,n)));ns.forEach((n,j)=>notes[s.start+j]=n);previous=ns.at(-1)});origins=notes.map(n=>n===null?null:'example');spellings=notes.map((n,i)=>n===null?null:autoSpell(n,chord(i)));cursor=0;inputAt=0;lastEdited=null;editingChord=null;render();if(short)message('Exemplo criado. Algumas mudanças são rápidas demais para o gesto completo; experimente cifras com 3 ou 4 tempos para aproximações duplas e 4 tempos para a apojatura.')}
 
 
-// FluidR3_GM via midi-js-soundfonts. Os arquivos remotos são lidos como dados.
+// Bancos MIDI.js do ViToPaMoS, na mesma ordem de preferência para substituições.
+// As compensações usam os níveis medianos nos registros mais usados pelo trio.
+const soundBanks=[
+  {id:'FluidR3_GM',label:'FluidR3 GM',gain:{}},
+  {id:'FatBoy',label:'FatBoy',gain:{acoustic_grand_piano:1.54,vibraphone:1.45,acoustic_bass:2.18}},
+  {id:'MusyngKite',label:'MusyngKite',gain:{acoustic_grand_piano:1.34,vibraphone:.62,acoustic_bass:1.11}}
+];
+const defaultBanks={melody:'FluidR3_GM',bass:'FluidR3_GM',piano:'MusyngKite'};
+const bankInfo=id=>soundBanks.find(bank=>bank.id===id);
+// Os arquivos remotos são lidos como dados, sem executar o JavaScript recebido.
 class SoundFontEngine {
-  static base = 'https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/';
+  static base = 'https://gleitz.github.io/midi-js-soundfonts/';
 
   constructor({ context, output, instrument = 'acoustic_grand_piano', notify = () => {} }) {
     this.context = context;
     this.output = output;
     this.notify = notify;
     this.instrument = instrument;
+    this.bank = 'FluidR3_GM';
     this.instrumentCache = new Map();
     this.decodedSampleCache = new Map();
     this.voices = new Set();
@@ -1205,13 +1225,14 @@ class SoundFontEngine {
     return result;
   }
 
-  loadInstrument(name) {
-    if (!/^[a-z0-9_]+$/.test(name)) throw new Error('Nome de instrumento inválido.');
-    return this.cached(this.instrumentCache, name, 4, async () => {
+  loadInstrument(name,bank=this.bank) {
+    if (!bankInfo(bank)||!/^[a-z0-9_]+$/.test(name)) throw new Error('Banco ou instrumento inválido.');
+    const key=bank+'/'+name;
+    return this.cached(this.instrumentCache, key, 6, async () => {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 25000);
+      const timeout = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch(SoundFontEngine.base + name + '-mp3.js', {
+        const response = await fetch(SoundFontEngine.base + key + '-mp3.js', {
           signal: controller.signal, credentials: 'omit'
         });
         if (!response.ok) throw new Error('Instrumento indisponível (' + response.status + ').');
@@ -1258,12 +1279,12 @@ class SoundFontEngine {
     return ctx;
   }
 
-  async ensureNote(midi, name = this.instrument) {
-    const samples = await this.loadInstrument(name);
+  async ensureNote(midi, name = this.instrument, bank = this.bank) {
+    const samples = await this.loadInstrument(name,bank);
     // Amostras adjacentes cobrem eventuais lacunas sem alterar a altura pedida.
     const pitch = samples.has(midi) ? midi : [...samples.keys()].reduce((a,b) =>
       Math.abs(b - midi) < Math.abs(a - midi) ? b : a);
-    const buffer = await this.cached(this.decodedSampleCache, name + ':' + pitch, 96, async () => {
+    const buffer = await this.cached(this.decodedSampleCache, bank + '/' + name + ':' + pitch, 96, async () => {
       const bytes = Uint8Array.from(atob(samples.get(pitch)), c => c.charCodeAt(0));
       return new Promise((resolve, reject) => this.context().decodeAudioData(bytes.buffer, resolve, reject));
     });
@@ -1293,9 +1314,10 @@ class SoundFontEngine {
     // Durante uma sequência, continue no timbre anterior até o novo estar pronto.
     if (!live) while (this.loading) await this.loading;
     if (generation !== this.generation) return;
-    const name = this.instrument;
-    const { buffer, rate } = await this.ensureNote(midi, name);
-    if (generation !== this.generation || name !== this.instrument) return;
+    const name = this.instrument, bank = this.bank;
+    const { buffer, rate } = await this.ensureNote(midi, name, bank);
+    if (generation !== this.generation || name !== this.instrument || bank !== this.bank) return;
+    volume *= bankInfo(bank).gain[name]??1;
     const source = ctx.createBufferSource(), gain = ctx.createGain();
     const start = when ?? ctx.currentTime;
     const end = start + seconds;
@@ -1455,6 +1477,8 @@ const pitched=Object.keys(defaultSounds),tracks=[...pitched,'drum'];
 const outputs={},engines={},versions={},loaded={},waiting=new Set(),unavailable=new Set();
 let noise,drumJob,drumTrack,preparing=false;
 const selector=track=>$(track+'Sound');
+const bankSelector=track=>$(track+'Bank');
+const selectedBanks=()=>Object.fromEntries(pitched.map(t=>[t,bankSelector(t).value]));
 const selectedKit=()=>drumKits[selector('drum').selectedIndex]??originalDrums;
 const selectedSounds=()=>Object.fromEntries(tracks.map(t=>[t,selector(t).value]));
 function timbreName(track){return track==='drum'?selectedKit().name:presetsGM[selector(track).selectedIndex][1]}
@@ -1470,7 +1494,11 @@ function setupSounds(){
     }catch(error){$('audioStatus').textContent=error.message}
   };
   for(const track of pitched){
-    const select=selector(track);
+    const select=selector(track),bank=bankSelector(track),listen=$(track+'Listen');
+    bank.replaceChildren(...soundBanks.map((item,i)=>new Option((i+1)+' · '+item.label,item.id)));
+    bank.value=defaultBanks[track];
+    listen.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
+    listen.onclick=()=>listenToTrack(track);
     select.replaceChildren();
     let program=1;
     for(const [family,items] of instrumentFamilies){
@@ -1480,8 +1508,10 @@ function setupSounds(){
       select.append(group);
     }
     select.value=defaultSounds[track];
-    select.onchange=async()=>{
+    select.onchange=bank.onchange=async()=>{
+      previewTicket++;
       select.title=timbreName(track);
+      if(!playing&&!preparing)engines[track]?.stopAll();
       persist();
       try{
         await initAudio();
@@ -1503,12 +1533,14 @@ function setDrumKit(id){
   unavailable.delete('drum');
   soundStatus();
 }
-function restoreSounds(saved){
+function restoreSounds(saved,banks){
   for(const track of pitched){
     const value=saved?.[track];
     selector(track).value=presetsGM.some(([name])=>name===value)?value:defaultSounds[track];
+    bankSelector(track).value=bankInfo(banks?.[track])?banks[track]:defaultBanks[track];
     selector(track).title=timbreName(track);
     versions[track]=(versions[track]||0)+1;
+    loaded[track]=false;
     waiting.delete(track);
     unavailable.delete(track);
   }
@@ -1517,9 +1549,20 @@ function restoreSounds(saved){
 function soundStatus(){
   const names={melody:'melodia',bass:'baixo',piano:'acordes',drum:'bateria'};
   const list=set=>[...set].filter(t=>song||t!=='melody').map(t=>names[t]).join(', ');
-  $('audioStatus').textContent=list(waiting)?'Carregando timbres de '+list(waiting)+'…':
-    list(unavailable)?'Som local para '+list(unavailable)+'. Ao tocar novamente, o app tentará carregar os timbres.':
-    'FluidR3 GM · 128 timbres por faixa · A bateria acompanha o BPM da música.';
+  const status=[];
+  if(list(waiting))status.push('Carregando '+list(waiting)+'…');
+  if(list(unavailable))status.push('Som local para '+list(unavailable)+'.');
+  for(const track of pitched){
+    const picker=bankSelector(track),listen=$(track+'Listen');
+    const selected=bankInfo(picker.value);
+    picker.title='Banco de som · '+selected.label;
+    listen.disabled=playing||preparing;
+    listen.title=listen.disabled?'Pare a reprodução para ouvir a faixa isolada':listen.getAttribute('aria-label')+' · '+selected.label;
+    if(!song&&track==='melody'||!loaded[track]||waiting.has(track)||unavailable.has(track))continue;
+    const used=bankInfo(engines[track].bank);
+    if(used!==selected)status.push(selected.label+' indisponível para '+names[track]+'. Usando '+used.label+'.');
+  }
+  $('audioStatus').textContent=status.join(' ')||'Escolha o banco de som abaixo de cada instrumento. Use o alto-falante para comparar.';
 }
 function mixer(){
   if(!ctx)return;
@@ -1560,18 +1603,27 @@ function trackPitches(track){
 }
 async function prepareTrack(track,pitches){
   const engine=engines[track],name=selector(track).value,seq=++versions[track];
+  const requested=bankSelector(track).selectedIndex;
   waiting.add(track);soundStatus();
   try{
-    await engine.loadInstrument(name);
-    if(versions[track]!==seq)return;
-    await Promise.all([...new Set(pitches)].map(p=>engine.ensureNote(p,name)));
-    if(versions[track]!==seq)return;
-    // O timbre anterior continua soando até o novo estar pronto.
-    engine.instrument=name;
-    loaded[track]=true;
-    unavailable.delete(track);
-  }catch{
-    if(versions[track]!==seq)return;
+    for(let j=requested;j>=0;j--){
+      const bank=soundBanks[j].id;
+      try{
+        await engine.loadInstrument(name,bank);
+        if(versions[track]!==seq)return;
+        await Promise.all([...new Set(pitches)].map(p=>engine.ensureNote(p,name,bank)));
+      }catch{
+        if(versions[track]!==seq)return;
+        continue;
+      }
+      if(versions[track]!==seq)return;
+      // A troca só entra em vigor depois de decodificar as amostras necessárias.
+      engine.instrument=name;
+      engine.bank=bank;
+      loaded[track]=true;
+      unavailable.delete(track);
+      return;
+    }
     loaded[track]=false;
     unavailable.add(track);
   }finally{
@@ -1684,6 +1736,27 @@ async function preview(n){
     await prepareTrack('bass',[n]);
     if(request===previewTicket&&!playing&&!preparing)tone('bass',n,ctx.currentTime+.01,.45);
   }catch(e){$('audioStatus').textContent=e.message}
+}
+async function listenToTrack(track){
+  if(playing||preparing)return;
+  if(!$(track).checked||!+$(track+'Vol').value){
+    $('audioStatus').textContent='Ative a faixa e aumente o volume para ouvir o timbre.';
+    return;
+  }
+  const request=++previewTicket;
+  const {bar,t}=locations[cursor],c=chord(cursor);
+  const onset=t*TICKS;
+  const melody=bar.notes.find(n=>n.step!==undefined&&n.at+n.ticks>onset);
+  const pitches=track==='piano'?voicing(c):track==='bass'?[notes[cursor]??nearest(c.root,40)]:[melody?midi(melody):67];
+  try{
+    await initAudio();
+    if(request!==previewTicket||playing||preparing)return;
+    for(const engine of Object.values(engines))engine.stopAll();
+    await prepareTrack(track,pitches);
+    if(request!==previewTicket||playing||preparing)return;
+    const at=ctx.currentTime+.02;
+    for(const n of pitches)tone(track,n,at,1.15);
+  }catch(error){$('audioStatus').textContent=error.message}
 }
 
 
@@ -1833,7 +1906,7 @@ async function play(from=0,skipTicks=0){
   stop();
   const id=++token;
   try{
-    preparing=true;$('play').textContent='Cancelar';
+    preparing=true;$('play').textContent='Cancelar';soundStatus();
     await initAudio();
     if(id!==token)return;
     await prepareSong();
@@ -1881,6 +1954,7 @@ function stop(){
   for(const s of sources)try{s.stop()}catch{}
   sources=[];
   $('play').textContent='▶ Tocar';$('play').disabled=false;
+  soundStatus();
   if(chords.length){score();fret()}
 }
 
@@ -2091,7 +2165,8 @@ function buildReport(){
   const trackNames={melody:'Melodia',bass:'Baixo',piano:'Acordes',drum:'Bateria'};
   const sounds=tracks.filter(t=>song||t!=='melody').map(t=>{
     const enabled=$(t==='drum'?'drums':t).checked&&+$(t+'Vol').value>0;
-    return trackNames[t]+' – '+timbreName(t)+(enabled?'':' (mudo)');
+    const bank=t==='drum'?'':' ('+bankInfo(bankSelector(t).value).label+')';
+    return trackNames[t]+' – '+timbreName(t)+bank+(enabled?'':' (mudo)');
   }).join(' · ');
   const heading=`<div class="paper-brand"><strong>Micromundo do walking bass</strong><span>${esc(date)} · São Paulo</span></div>`;
   const work=`<div class="paper-work"><b>${esc(name)}</b>${song?' · '+esc(song.composer)+' · '+esc(song.credit):''}</div>`;
