@@ -30,6 +30,8 @@ Escolha uma gravação no seletor **Bateria** e defina o andamento da música no
 
 Ao servir a pasta por HTTP, o aplicativo carrega o MP3 selecionado. Ao abrir o HTML diretamente do disco, usa uma cópia compacta da gravação inteira em `audio`. O ajuste de velocidade usa a razão entre o BPM da música e o BPM de origem. A altura do som também varia com a velocidade.
 
+No último compasso da música, o último acorde termina em nota longa com fermata no baixo (semibreve quando há um acorde único no compasso 4/4, ou a figura correspondente quando há mais de um acorde) e a bateria dispara apenas o último ataque de encerramento da gravação selecionada.
+
 ## Manutenção
 
 - Execute `python tools/baterias.py` com o FFmpeg instalado para recriar as cópias locais a partir dos sete MP3.
