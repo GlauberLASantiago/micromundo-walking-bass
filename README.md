@@ -6,6 +6,10 @@ Aplicativo para escrever e ouvir linhas de contrabaixo sobre melodias e cifras e
 
 Abra [index.html](index.html) no navegador, mantendo a pasta `audio` ao lado dele. Para levar o aplicativo em um arquivo único, use **Baixar app HTML** em **Como explorar**. Essa cópia inclui as sete gravações de bateria. Os bancos de som são carregados pela internet.
 
+## Importação de MusicXML e MXL
+
+Use **Importar MusicXML / MXL** (ao lado de **Música ou exercício** ou em **Como explorar**) para carregar partituras `.musicxml`, `.xml` ou `.mxl` diretamente no navegador, sem dependências externas. O importador aceita compassos `4/4`, `2/2` e `2/4` (convertido para `4/4`), lê cifras, melodia, sinais de repetição e linha de baixo quando presente, e mantém as obras importadas salvas no navegador e nos projetos `.json`.
+
 ## Bancos de som
 
 O Micromundo usa os três [bancos MIDI.js](https://github.com/gleitz/midi-js-soundfonts) disponíveis no [ViToPaMoS](https://github.com/GlauberLASantiago/vitopamos). Cada faixa de melodia, baixo e acordes tem seu próprio seletor de banco e 128 instrumentos. O piano começa com MusyngKite e o vibrafone e o baixo com FluidR3 GM.
